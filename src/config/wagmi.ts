@@ -25,9 +25,8 @@ export const config = getDefaultConfig({
 export const USDC_ADDRESS = '0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48' as const
 export const USDC_DECIMALS = 6
 
-// Subscription treasury — replace with your production address
 export const SUBSCRIPTION_TREASURY =
-  '0x742d35Cc6634C0532925a3b844Bc454e4438f44e' as const
+  '0x862D51C3471309025C9396a77d51ab1D5aE11A3B' as const
 
 export const MIN_SUBSCRIPTION_USDC = 1000
 export const SUBSCRIPTION_DEADLINE = new Date('2026-06-12T23:59:59Z')
