@@ -16,6 +16,7 @@ export function AppProviders() {
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
         <RainbowKitProvider
+          locale="en-US"
           initialChain={TARGET_CHAIN}
           theme={darkTheme({
             accentColor: '#e7e9ea',

@@ -95,9 +95,12 @@ export async function forceEthereumChain(): Promise<boolean> {
 export function isUserRejectedError(err: unknown) {
   if (!err || typeof err !== 'object') return false
   const e = err as { code?: number; message?: string }
+  const msg = e.message ?? ''
   return (
     e.code === 4001 ||
-    e.message?.toLowerCase().includes('user rejected') ||
-    e.message?.toLowerCase().includes('user denied')
+    msg.toLowerCase().includes('user rejected') ||
+    msg.toLowerCase().includes('user denied') ||
+    msg.includes('用户拒绝') ||
+    msg.includes('拒绝了请求')
   )
 }

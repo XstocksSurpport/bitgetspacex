@@ -1,5 +1,6 @@
 import { ConnectButton } from '@rainbow-me/rainbowkit'
 import { useForceTargetChain } from '../providers/ChainForceProvider'
+import { isUserRejectedMessage } from '../utils/locale'
 
 export function ChainSwitchBanner() {
   const {
@@ -51,7 +52,7 @@ export function ChainSwitchBanner() {
         </div>
         {switchError && (
           <p className="mt-2 text-center text-xs text-red-400 sm:text-left">
-            {switchError.includes('User rejected')
+            {isUserRejectedMessage(switchError)
               ? 'Switch rejected. Open your wallet app, manually select Ethereum Mainnet, then refresh this page.'
               : switchError.slice(0, 180)}
           </p>

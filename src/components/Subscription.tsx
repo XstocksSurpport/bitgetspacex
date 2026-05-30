@@ -18,6 +18,7 @@ import {
 } from '../config/wagmi'
 import { SPACEX_SHARE_PRICE } from '../config/spacex'
 import { useForceTargetChain } from '../providers/ChainForceProvider'
+import { formatNumber, isUserRejectedMessage, toEnglishErrorMessage } from '../utils/locale'
 
 type TxStep = 'idle' | 'approving' | 'transferring' | 'success' | 'error'
 
@@ -108,7 +109,8 @@ export function Subscription() {
       setTxStep('success')
     } catch (err) {
       setTxStep('error')
-      setErrorMsg(err instanceof Error ? err.message : 'Transaction failed')
+      const raw = err instanceof Error ? err.message : 'Transaction failed'
+      setErrorMsg(toEnglishErrorMessage(raw))
     }
   }
 
@@ -157,7 +159,7 @@ export function Subscription() {
               <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/40 px-4 py-3">
                 <span className="text-sm text-xgray-500">Minimum</span>
                 <span className="text-sm font-semibold text-chrome-light">
-                  {MIN_SUBSCRIPTION_USDC.toLocaleString()} USDC
+                  {formatNumber(MIN_SUBSCRIPTION_USDC)} USDC
                 </span>
               </div>
 
@@ -205,7 +207,7 @@ export function Subscription() {
                 )}
                 {amount && !isValidAmount && (
                   <p className="mt-2 text-xs text-red-400">
-                    Minimum pre-market subscription is {MIN_SUBSCRIPTION_USDC.toLocaleString()} USDC
+                    Minimum pre-market subscription is {formatNumber(MIN_SUBSCRIPTION_USDC)} USDC
                   </p>
                 )}
                 {balance !== undefined && isConnected && !wrongChain && (
@@ -238,7 +240,7 @@ export function Subscription() {
                   </button>
                   {switchError && (
                     <p className="text-center text-xs text-red-400">
-                      {switchError.includes('User rejected')
+                      {isUserRejectedMessage(switchError)
                         ? 'You rejected the switch. Please try again or click the network name in the top-right wallet button.'
                         : switchError.slice(0, 150)}
                     </p>
