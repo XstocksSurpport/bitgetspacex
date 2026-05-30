@@ -1,0 +1,13 @@
+export const SPACEX_SHARE_PRICE = 105.32
+export const SPACEX_TICKER = 'SPCX'
+export const SPACEX_IPO_VALUATION_LOW = 1.75 // trillion USD
+export const SPACEX_IPO_VALUATION_HIGH = 2.0
+export const SPACEX_TOTAL_SHARES_B = 12.52 // billion
+export const SPACEX_CLASS_A_SHARES = 6_824_581_339
+export const SPACEX_CLASS_B_SHARES = 5_695_729_430
+export const SPACEX_IPO_RAISE_TARGET = 750 // billion USD
+export const SPACEX_PRE_SPLIT_PRICE = 526.59
+export const SPACEX_SECONDARY_PRICE_LOW = 128
+export const SPACEX_SECONDARY_PRICE_HIGH = 145
+export const SPACEX_IPO_PRICE_LOW = 140
+export const SPACEX_IPO_PRICE_HIGH = 160

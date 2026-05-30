@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-xblack font-sans text-chrome-light antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 255, 255, 0.06), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 255, 255, 0.03), transparent);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  ::selection {
+    @apply bg-white/20 text-white;
+  }
+}
+
+@layer components {
+  .metal-card {
+    @apply relative overflow-hidden rounded-2xl border border-white/10 bg-xgray-950/80 shadow-metal backdrop-blur-xl;
+  }
+
+  .metal-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-0 bg-metal-gradient opacity-60;
+  }
+
+  .chrome-text {
+    @apply font-heading bg-gradient-to-r from-chrome-light via-white to-chrome-mid bg-clip-text text-transparent;
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-xgray-500;
+  }
+
+  .nav-link {
+    @apply text-sm text-xgray-400 transition-colors hover:text-chrome-light;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition-all hover:bg-chrome-light disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-chrome-light transition-all hover:border-white/40 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .stat-value {
+    @apply font-heading text-2xl font-bold text-chrome-light md:text-3xl;
+  }
+
+  .stat-label {
+    @apply text-xs uppercase tracking-wider text-xgray-500;
+  }
+}
+
+[data-rk] {
+  --rk-blurs-modalOverlay: blur(8px);
+}
+
+[data-rk] button[data-testid='rk-connect-button'] {
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #e7e9ea 100%) !important;
+  color: #000000 !important;
+  border: none !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-rk] button[data-testid='rk-connect-button']:hover {
+  opacity: 0.92 !important;
+}
+
+[data-rk] button[data-testid='rk-account-button'] {
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
